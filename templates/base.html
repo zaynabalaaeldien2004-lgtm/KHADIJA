@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}KHADIJA Fashion{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="{{ url_for('index') }}" class="nav-logo">KH<span>A</span>DIJA</a>
+  <button class="nav-toggle" id="navToggle">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="{{ url_for('shop') }}" {% if request.endpoint=='shop' %}class="active"{% endif %}>Shop</a></li>
+    <li><a href="{{ url_for('lookbook') }}" {% if request.endpoint=='lookbook' %}class="active"{% endif %}>Lookbook</a></li>
+    <li><a href="{{ url_for('blog') }}" {% if request.endpoint=='blog' %}class="active"{% endif %}>Journal</a></li>
+    <li><a href="{{ url_for('contact') }}" {% if request.endpoint=='contact' %}class="active"{% endif %}>Contact</a></li>
+  </ul>
+  <a href="{{ url_for('cart') }}" class="cart-icon">
+    🛍️ <span class="cart-badge" id="cartBadge">{{ cart_count() }}</span>
+  </a>
+</nav>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for cat, msg in messages %}
+  <div class="flash flash-{{ cat }}">{{ msg }} <button onclick="this.parentElement.remove()">×</button></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- PAGE CONTENT -->
+<main>{% block content %}{% endblock %}</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="footer-logo">KH<span>A</span>DIJA</p>
+      <p class="footer-tagline">Fashion is your story, own it.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigate</h4>
+      <a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('lookbook') }}">Lookbook</a>
+      <a href="{{ url_for('blog') }}">Journal</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+    <div class="footer-links">
+      <h4>Follow</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Khadija Fashion. All rights reserved.</p>
+    <a href="{{ url_for('admin_login') }}" class="admin-link">Admin</a>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

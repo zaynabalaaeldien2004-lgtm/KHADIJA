@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Journal — KHADIJA{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">The Journal</h1>
+  <p class="page-sub">Stories, style tips & behind the scenes.</p>
+</div>
+<section class="section">
+  <div class="blog-grid blog-full">
+    {% for post in posts %}
+    <a href="{{ url_for('blog_post', pid=post.id) }}" class="blog-card">
+      <div class="blog-img">
+        {% if post.image %}<img src="{{ url_for('static', filename='images/products/'+post.image) }}" alt="{{ post.title }}"/>
+        {% else %}<div class="blog-placeholder">📝</div>{% endif %}
+      </div>
+      <div class="blog-info">
+        <p class="blog-date">{{ post.created.strftime('%B %d, %Y') }}</p>
+        <h3>{{ post.title }}</h3>
+        <p class="blog-excerpt">{{ post.excerpt or post.content[:140] }}...</p>
+      </div>
+    </a>
+    {% else %}
+    <p style="color:#8a7068;text-align:center;padding:3rem;grid-column:1/-1;">No posts yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

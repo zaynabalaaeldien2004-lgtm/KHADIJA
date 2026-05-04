@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+{% block title %}Lookbook — KHADIJA Admin{% endblock %}
+{% block content %}
+<div class="admin-page-header">
+  <div><h1>Lookbook</h1><p>{{ items|length }} items</p></div>
+  <a href="{{ url_for('admin_lookbook_new') }}" class="btn-primary">+ Add Item</a>
+</div>
+<div class="lookbook-admin-grid">
+  {% for item in items %}
+  <div class="lk-card">
+    {% if item.image %}<img src="{{ url_for('static', filename='images/products/'+item.image) }}" alt="{{ item.title }}"/>
+    {% else %}<div class="lk-placeholder">✨</div>{% endif %}
+    <div class="lk-info">
+      <p>{{ item.title }}</p>
+      <small>{{ item.season }}</small>
+    </div>
+    <a href="{{ url_for('admin_lookbook_delete', lid=item.id) }}" class="lk-delete" onclick="return confirm('Remove?')">✕</a>
+  </div>
+  {% else %}
+  <p style="color:#8a7068;padding:2rem;grid-column:1/-1">No lookbook items yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
