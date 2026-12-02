@@ -31,11 +31,9 @@ http://localhost:5000
 ## Admin Panel
 Go to: `http://localhost:5000/admin/login`
 
-Default credentials:
-- **Username:** `khadija`
-- **Password:** `fashion2025`
+The admin username and password are set in `app.py` → `init_db()`.
 
-> ⚠️ Change the password after first login by editing `app.py` → `init_db()` section.
+> ⚠️ Change them before running or deploying the site.
 
 ## Project Structure
 ```
