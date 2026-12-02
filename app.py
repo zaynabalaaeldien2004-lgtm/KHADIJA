@@ -382,6 +382,19 @@ def init_db():
                 excerpt='The beginning of something beautiful...'
             ))
             db.session.commit()
+        # Default product images (only fills products that have no image yet)
+        default_images = {
+            'Silk Reverie Dress': 'silk-reverie-dress.svg',
+            'Golden Hour Coat':   'golden-hour-coat.svg',
+            'Desert Bloom Set':   'desert-bloom-set.svg',
+            'Statement Heels':    'statement-heels.svg',
+            'Lunar Jewel Set':    'lunar-jewel-set.svg',
+            'Structured Tote':    'structured-tote.svg',
+        }
+        for p in Product.query.filter((Product.image == None) | (Product.image == '')).all():
+            if p.name in default_images:
+                p.image = default_images[p.name]
+        db.session.commit()
 
 # Always initialize DB on startup (required for Railway)
 init_db()
