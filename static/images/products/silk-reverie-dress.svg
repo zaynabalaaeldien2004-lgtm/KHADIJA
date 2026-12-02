@@ -3,10 +3,16 @@
 <rect x="0" y="610" width="600" height="140" fill="#EFD8CD"/>
 <ellipse cx="300" cy="640" rx="170" ry="14" fill="#E2C2B4"/>
 
-<path d="M300 60 v40" stroke="#1E1412" stroke-width="4"/>
-<path d="M255 105 q45-30 90 0" fill="none" stroke="#1E1412" stroke-width="4"/>
-<path d="M262 120 q38 25 76 0 l12 120 q-50 20 -100 0 z" fill="#1E1412"/>
-<path d="M250 240 q50 22 100 0 l110 380 q-160 40 -320 0 z" fill="#C47A62"/>
-<path d="M300 250 q-20 180 -60 365 M300 250 q20 180 60 365" stroke="#A9634E" stroke-width="3" fill="none"/>
-<rect x="248" y="232" width="104" height="14" rx="3" fill="#C9A45C"/>
+<path d="M300 50 v30" stroke="#1E1412" stroke-width="4"/>
+<path d="M255 88 q45-30 90 0" fill="none" stroke="#1E1412" stroke-width="4"/>
+<path d="M150 150 q30 -40 110 -50 q40 20 80 0 q80 10 110 50 l40 250 l-46 10 l-34 -200 z" fill="#C47A62"/>
+<path d="M260 100 q40 22 80 0 l40 50 l20 140 l70 330 q-170 40 -340 0 l70 -330 l20 -140 z" fill="#C47A62"/>
+<path d="M150 150 l-40 250 l46 10 l34 -200" fill="#B0634C"/>
+<path d="M450 150 l40 250 l-46 10 l-34 -200" fill="#B0634C"/>
+<path d="M262 102 q38 24 76 0 l-6 26 q-32 16 -64 0 z" fill="#1E1412"/>
+<path d="M300 130 v480" stroke="#A9634E" stroke-width="3"/>
+<path d="M300 300 q-40 160 -110 310 M300 300 q40 160 110 310" stroke="#A9634E" stroke-width="3" fill="none"/>
+<rect x="232" y="282" width="136" height="16" rx="4" fill="#C9A45C"/>
+<rect x="106" y="392" width="52" height="12" rx="3" fill="#C9A45C"/>
+<rect x="442" y="392" width="52" height="12" rx="3" fill="#C9A45C"/>
 </svg>
